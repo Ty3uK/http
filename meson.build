@@ -3,7 +3,7 @@ project(
   'c',
   meson_version : '>= 1.3.0',
   version : '0.1',
-  default_options : ['warning_level=3', 'werror=true'],
+  default_options : ['warning_level=3', 'werror=true', 'b_sanitize=address'],
 )
 
 dependencies = [
@@ -11,7 +11,7 @@ dependencies = [
 
 exe = executable(
   'http',
-  ['http.c'],
+  ['src/http.c', 'src/headers.c', 'src/request.c'],
   dependencies : dependencies,
   install : true,
 )
